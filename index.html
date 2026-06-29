@@ -17,14 +17,12 @@
 </head>
 <body class="bg-marca min-h-screen flex flex-col items-center justify-between p-2">
 
-    <!-- Imagem topo -->
     <img src="chinela.png" class="w-full max-w-[300px] mt-4 camuflar-total">
     
     <div class="flex flex-col items-center justify-center w-full my-6">
         <h1 class="text-white text-3xl font-black uppercase text-center mb-6 drop-shadow-lg px-4">Gire e ganhe seu desconto!</h1>
 
-        <!-- Roleta -->
-        <div class="relative w-[300px] h-[300px] sm:w-[350px] sm:h-[350px]">
+        <div class="relative w-[300px] h-[300px]">
             <div class="absolute -top-6 left-[calc(50%-20px)] w-10 h-14 bg-white z-10" style="clip-path: polygon(50% 100%, 0 0, 100% 0);"></div>
             <div id="roleta" class="roleta-container w-full h-full rounded-full border-[12px] border-white shadow-2xl relative overflow-hidden">
                 <div class="w-full h-full relative uppercase">
@@ -38,7 +36,6 @@
             </div>
         </div>
 
-        <!-- Botão -->
         <button id="btnGirar" class="mt-10 w-full max-w-[300px] bg-white text-[#EF1D27] py-5 rounded-full font-black text-xl shadow-2xl hover:scale-105 uppercase tracking-widest transition-all">
             Girar Agora
         </button>
@@ -48,8 +45,14 @@
         const roleta = document.getElementById('roleta'), btn = document.getElementById('btnGirar');
         btn.onclick = () => {
             btn.disabled = true; btn.innerText = "Girando...";
-            const descontos = [30, 150, 210];
-            const s = descontos[Math.floor(Math.random() * descontos.length)];
+            
+            // ÂNGULOS DAS FATIAS QUE VOCÊ QUER SORTEAR:
+            // 30° (5% OFF), 150° (10% OFF), 210° (15% OFF)
+            const descontosPermitidos = [30, 150, 210];
+            const s = descontosPermitidos[Math.floor(Math.random() * descontosPermitidos.length)];
+            
+            // O cálculo abaixo garante que a roleta pare exatamente no ângulo escolhido
+            // Adicionamos 1800 (5 voltas completas) para dar o efeito visual de giro
             roleta.style.transform = `rotate(${1800 + s}deg)`;
             
             setTimeout(() => { 

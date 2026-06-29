@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { font-family: 'Montserrat', sans-serif; }
+
+.cubic-bezier-roleta { transition-timing-function: cubic-bezier(0.17, 0.67, 0.12, 0.99); }
+
+#roleta {
+    /* 8 fatias: 4 de desconto, 4 "Grátis" (áreas mortas) */
+    background: conic-gradient(
+        #E31D2B 0deg 45deg,    /* 10% */
+        #CCCCCC 45deg 90deg,   /* GRÁTIS */
+        #FFCB05 90deg 135deg,  /* 5% */
+        #CCCCCC 135deg 180deg, /* GRÁTIS */
+        #E31D2B 180deg 225deg, /* 3% */
+        #CCCCCC 225deg 270deg, /* GRÁTIS */
+        #FFCB05 270deg 315deg, /* 2% */
+        #CCCCCC 315deg 360deg  /* GRÁTIS */
+    );
+}
+
+.clip-ponteiro { clip-path: polygon(50% 100%, 0 0, 100% 0); }

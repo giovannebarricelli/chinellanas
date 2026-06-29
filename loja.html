@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .bg-marca { background-color: #EF1D27; }
+        #modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 50; align-items: center; justify-content: center; }
+        #modal img { max-width: 90%; max-height: 80%; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-marca p-4 pb-12">
+
+    <!-- Estrutura do Pop-up -->
+    <div id="modal" onclick="fecharModal()">
+        <img id="imgModal" src="" alt="Ampliada">
+        <p class="text-white mt-4 text-sm italic">Toque para fechar</p>
+    </div>
+
+    <h1 class="text-3xl font-black text-white text-center mb-2 uppercase italic">Escolha seu modelo</h1>
+    <p class="text-white text-center font-medium mb-8 opacity-90">Toque na imagem para ampliar</p>
+    
+    <div class="grid grid-cols-2 gap-4 max-w-lg mx-auto">
+        <script>
+            // Loop limitado em 10 produtos
+            for (let i = 1; i <= 10; i++) {
+                const nomeImagem = `opcao${i}.png`;
+                
+                document.write(`
+                    <div class="bg-white p-3 rounded-2xl shadow-xl text-center border-b-4 border-gray-200">
+                        <img src="${nomeImagem}" class="w-full h-48 object-contain mb-2 cursor-pointer" onclick="abrirModal('${nomeImagem}')">
+                        <p class="font-black text-xs text-gray-700 uppercase">MODELO ${i}</p>
+                        <p class="text-[#EF1D27] font-black text-xl mb-2">R$ 49,90</p>
+                        <button onclick="enviarPedido('${i}')" class="bg-[#EF1D27] text-white w-full py-2 rounded-full font-black text-[10px] uppercase tracking-tighter">Escolher essa</button>
+                    </div>
+                `);
+            }
+
+            function abrirModal(src) {
+                document.getElementById('imgModal').src = src;
+                document.getElementById('modal').style.display = 'flex';
+            }
+            function fecharModal() {
+                document.getElementById('modal').style.display = 'none';
+            }
+        </script>
+    </div>
+
+    <script>
+        function enviarPedido(numeroOpcao) {
+            const mensagem = `Gostei dessa opção ${numeroOpcao}, quero retirar agora com meu desconto ❤️`;
+            window.open(`https://wa.me/5564992685505?text=${encodeURIComponent(mensagem)}`, '_blank');
+        }
+    </script>
+</body>
+</html>

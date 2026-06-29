@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap');
+        body { font-family: 'Montserrat', sans-serif; }
+        .bg-marca { background-color: #EF1D27; }
+        .camuflar-total { -webkit-mask-image: radial-gradient(circle, black 30%, transparent 85%); mask-image: radial-gradient(circle, black 30%, transparent 85%); }
+        .roleta-container { transition: transform 6s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
+        #roleta { background: conic-gradient(#FFCB05 0deg 60deg, #39FF14 60deg 120deg, #005697 120deg 180deg, #FFCB05 180deg 240deg, #39FF14 240deg 300deg, #005697 300deg 360deg); }
+        .fatia { position: absolute; width: 100%; height: 100%; top: 0; left: 0; display: flex; justify-content: center; padding-top: 15px; pointer-events: none; }
+        .texto-vertical { writing-mode: vertical-rl; text-orientation: mixed; font-size: 22px; font-weight: 900; text-shadow: 2px 2px 0px rgba(0,0,0,0.6); color: white; }
+    </style>
+</head>
+<body class="bg-marca min-h-screen flex flex-col items-center p-4">
+
+    <img src="chinela.png" class="w-full max-w-sm mt-0 camuflar-total">
+    
+    <div class="flex-grow flex flex-col items-center justify-center">
+        <h1 class="text-white text-3xl font-black uppercase text-center mb-8 drop-shadow-lg">Gire e ganhe seu desconto!</h1>
+
+        <div class="relative w-80 h-80">
+            <div class="absolute -top-6 left-[calc(50%-18px)] w-9 h-12 bg-white z-10" style="clip-path: polygon(50% 100%, 0 0, 100% 0);"></div>
+            <div id="roleta" class="roleta-container w-full h-full rounded-full border-[10px] border-white shadow-2xl relative overflow-hidden">
+                <div class="w-full h-full relative uppercase">
+                    <div class="fatia" style="transform: rotate(30deg)"><span class="texto-vertical">5% OFF</span></div>
+                    <div class="fatia" style="transform: rotate(90deg)"><span class="texto-vertical !text-blue-900">GRÁTIS</span></div>
+                    <div class="fatia" style="transform: rotate(150deg)"><span class="texto-vertical">10% OFF</span></div>
+                    <div class="fatia" style="transform: rotate(210deg)"><span class="texto-vertical">15% OFF</span></div>
+                    <div class="fatia" style="transform: rotate(270deg)"><span class="texto-vertical !text-blue-900">GRÁTIS</span></div>
+                    <div class="fatia" style="transform: rotate(330deg)"><span class="texto-vertical">25% OFF</span></div>
+                </div>
+            </div>
+        </div>
+
+        <button id="btnGirar" class="mt-10 bg-white text-[#EF1D27] px-8 py-4 rounded-full font-black text-xl shadow-2xl hover:scale-105 uppercase tracking-widest transition-all">Girar Agora</button>
+    </div>
+
+    <script>
+        const roleta = document.getElementById('roleta'), btn = document.getElementById('btnGirar');
+        btn.onclick = () => {
+            btn.disabled = true; btn.innerText = "Girando...";
+            
+            // Sorteia apenas entre 5% (30°), 10% (150°) e 15% (210°)
+            const descontos = [30, 150, 210];
+            const s = descontos[Math.floor(Math.random() * descontos.length)];
+            
+            roleta.style.transform = `rotate(${1800 + s}deg)`;
+            setTimeout(() => { 
+                alert("Parabéns! Desconto garantido!"); 
+                btn.innerText = "Escolher Havaianas"; 
+                btn.onclick = () => window.location.href = 'loja.html'; 
+                btn.disabled = false; 
+            }, 6200);
+        };
+    </script>
+</body>
+</html>
